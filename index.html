@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>King Wlebr - خلفيات HD</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow-x: hidden;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background: #0d47a1;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    header {
+      background: rgba(21, 101, 192, 0.8);
+      padding: 15px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    header nav a {
+      margin: 0 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    header nav a:hover {
+      color: #ffeb3b;
+    }
+    .grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+    .grid.active {
+      display: grid;
+    }
+    .grid-item {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .grid-item img {
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .grid-item img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+    .download-btn {
+      margin-top: 10px;
+      display: inline-block;
+      padding: 6px 12px;
+      background: #ffeb3b;
+      color: #000;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .download-btn:hover {
+      background: #fdd835;
+    }
+  </style>
+</head>
+<body>
+
+<!-- الخلفية المتحركة -->
+<div id="particles-js"></div>
+
+<header>
+  <h1>King Wlebr</h1>
+  <nav>
+    <a href="#" onclick="showSection('anime')">أنمي</a>
+    <a href="#" onclick="showSection('games')">ألعاب</a>
+    <a href="#" onclick="showSection('movies')">أفلام</a>
+    <a href="#" onclick="showSection('nature')">مناظر طبيعية</a>
+  </nav>
+</header>
+
+<main>
+  <section id="anime" class="grid active"></section>
+  <section id="games" class="grid"></section>
+  <section id="movies" class="grid"></section>
+  <section id="nature" class="grid"></section>
+</main>
+
+<!-- مكتبة الخلفية المتحركة -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  particlesJS("particles-js", {
+    "particles": {
+      "number": { "value": 80 },
+      "size": { "value": 3 },
+      "move": { "speed": 2 },
+      "line_linked": { "enable": true },
+      "opacity": { "value": 0.5 }
+    }
+  });
+</script>
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.grid').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+}
+
+// صور خلفيات
+const wallpapers = {
+  anime: [
+    "https://wallpapercave.com/wp/wp1822740.jpg",
+    "https://wallpapercave.com/wp/wp4598111.jpg",
+    "https://wallpapercave.com/wp/wp7257987.jpg"
+  ],
+  games: [
+    "https://wallpapercave.com/wp/wp7420440.jpg",
+    "https://wallpapercave.com/wp/wp9427429.jpg",
+    "https://wallpapercave.com/wp/wp4634447.jpg"
+  ],
+  movies: [
+    "https://wallpapercave.com/wp/wp1917112.jpg",
+    "https://wallpapercave.com/wp/wp4056465.jpg",
+    "https://wallpapercave.com/wp/wp2189642.jpg"
+  ],
+  nature: [
+    "https://wallpapercave.com/wp/wp9182926.jpg",
+    "https://wallpapercave.com/wp/wp6677471.jpg",
+    "https://wallpapercave.com/wp/wp8448760.jpg"
+  ]
+};
+
+for (let section in wallpapers) {
+  const container = document.getElementById(section);
+  wallpapers[section].forEach((img, index) => {
+    const div = document.createElement("div");
+    div.classList.add("grid-item");
+    div.innerHTML = `
+      <img src="${img}" alt="wallpaper">
+      <a href="${img}" download="wallpaper-${section}-${index+1}.jpg" class="download-btn">تحميل</a>
+    `;
+    container.appendChild(div);
+  });
+}
+</script>
+
+</body>
+</html>
